@@ -180,8 +180,13 @@ def calc_u_fluxes(
         # Interpolate to the angles corresponding to the slant depths
 
         u_fluxes = sciint.interp1d(
-            constants.ANGLES_FOR_S_FLUXES, u_fluxes_from_convolution
+            constants.ANGLES_FOR_S_FLUXES, u_fluxes_from_convolution, axis=2
         )(constants.angles)
+
+        # Interpolate slant-depth axis to the user's slant depths
+        u_fluxes = sciint.interp1d(
+            constants._SLANT_DEPTHS, u_fluxes, axis=0
+        )(constants.slant_depths)
 
         # Extract the (u_energies, angles) diagonal from the convolution tensor
 
